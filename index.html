@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 First (FCE) Part 5 Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        
+        .serif-text {
+            font-family: 'Merriweather', serif;
+            line-height: 1.8;
+        }
+
+        .highlight-blue { background-color: #dbeafe; border-bottom: 2px solid #3b82f6; }
+        .highlight-green { background-color: #dcfce7; border-bottom: 2px solid #22c55e; }
+        .highlight-yellow { background-color: #fef9c3; border-bottom: 2px solid #eab308; }
+        .highlight-purple { background-color: #f3e8ff; border-bottom: 2px solid #a855f7; }
+        .highlight-pink { background-color: #fce7f3; border-bottom: 2px solid #ec4899; }
+        .highlight-orange { background-color: #ffedd5; border-bottom: 2px solid #f97316; }
+
+        .answer-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        
+        .answer-panel.open {
+            max-height: 1000px; /* Arbitrary large height for transition */
+        }
+
+        .option-card {
+            transition: all 0.2s;
+        }
+        .option-card:hover {
+            transform: translateX(5px);
+        }
+
+        .nav-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .text-column {
+                max-height: 300px;
+                overflow-y: auto;
+                margin-bottom: 20px;
+                border: 1px solid #e2e8f0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-slate-900 to-slate-800 text-white pt-16 pb-24 shadow-xl">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-2/3">
+                    <span class="bg-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">Exam Strategy</span>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">B2 First (FCE) Reading Part 5</h1>
+                    <p class="text-slate-300 text-lg md:text-xl mb-8">Master the multiple-choice task with our 6-step strategy and live interactive breakdown.</p>
+                    <a href="#analysis" class="bg-white text-slate-900 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition shadow-lg inline-flex items-center">
+                        <i class="fas fa-play-circle mr-2"></i> Start Case Study
+                    </a>
+                </div>
+                <div class="md:w-1/3 mt-8 md:mt-0 flex justify-center">
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center">
+                        <div class="text-4xl font-bold text-blue-400 mb-1">12</div>
+                        <div class="text-sm text-slate-300 uppercase tracking-wide">Total Marks</div>
+                        <div class="my-4 border-t border-white/10"></div>
+                        <div class="text-4xl font-bold text-green-400 mb-1">6</div>
+                        <div class="text-sm text-slate-300 uppercase tracking-wide">Questions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 max-w-6xl -mt-16 z-10 relative">
+        
+        <!-- Strategy Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-500 hover:-translate-y-1 transition duration-300">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-xl font-bold mb-4">1</div>
+                <h3 class="font-bold text-lg mb-2">Skim for Gist</h3>
+                <p class="text-gray-600 text-sm">Read the title and text quickly (2 mins) to understand the tone and structure. Ignore the questions initially.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-purple-500 hover:-translate-y-1 transition duration-300">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 text-xl font-bold mb-4">2</div>
+                <h3 class="font-bold text-lg mb-2">Block the Options</h3>
+                <p class="text-gray-600 text-sm">Read the question stem but <strong>cover A-D</strong>. Find the answer in the text first to avoid being tricked by distractors.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-green-500 hover:-translate-y-1 transition duration-300">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xl font-bold mb-4">3</div>
+                <h3 class="font-bold text-lg mb-2">Eliminate & Verify</h3>
+                <p class="text-gray-600 text-sm">Don't just pick the right one. Actively find evidence to prove why the other 3 are wrong.</p>
+            </div>
+        </section>
+
+        <!-- Video Masterclass Section -->
+        <section class="mb-20">
+            <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                <div class="grid md:grid-cols-2 gap-0">
+                    <div class="p-8 md:p-12 flex flex-col justify-center">
+                        <span class="text-blue-400 font-bold tracking-wider uppercase text-sm mb-2">Video Masterclass</span>
+                        <h2 class="text-3xl font-bold text-white mb-4">How to Answer Part 5</h2>
+                        <p class="text-slate-300 mb-6">Join the MinaBrothers for a complete action plan. Watch as they break down a real exam example step-by-step to boost your confidence.</p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-slate-300">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3"><i class="fas fa-play"></i></span>
+                                <span>7-Step Action Plan</span>
+                            </li>
+                            <li class="flex items-center text-slate-300">
+                                <span class="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3"><i class="fas fa-check"></i></span>
+                                <span>Distractor Analysis</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- REPLACED: iFrame with Thumbnail Link -->
+                    <a href="https://www.youtube.com/watch?v=8XbkYSwM0iI" target="_blank" class="relative h-64 md:h-auto bg-slate-800 group overflow-hidden block">
+                        <!-- Thumbnail Image -->
+                        <img src="https://img.youtube.com/vi/8XbkYSwM0iI/maxresdefault.jpg" alt="Video Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-300">
+                        
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+                            <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 mb-3">
+                                <i class="fas fa-play text-2xl pl-1"></i>
+                            </div>
+                            <span class="font-bold tracking-wide uppercase text-sm drop-shadow-md">Watch on YouTube</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Analysis Section -->
+        <section id="analysis" class="mb-20">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold text-slate-800">Case Study: "The Original Olympic Hero"</h2>
+                <div class="hidden md:flex items-center space-x-2 text-sm text-gray-500">
+                    <span class="w-3 h-3 bg-blue-100 border border-blue-300 rounded-full"></span>
+                    <span>Text Highlight</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                
+                <!-- TEXT COLUMN (Sticky on Desktop) -->
+                <div class="lg:w-1/2 lg:sticky lg:top-24">
+                    <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                        <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                            <span class="font-bold text-gray-700">Source Text</span>
+                            <span class="text-xs text-gray-400">Scroll to read</span>
+                        </div>
+                        <div class="p-6 h-[600px] overflow-y-auto custom-scrollbar leading-relaxed text-gray-700 serif-text relative" id="source-text">
+                            <!-- Paragraph 1 -->
+                            <p class="mb-4">In what is probably the first memorable sporting action photo, we see a tiny man with a moustache, bent backwards, eyes closing in exhaustion, a handkerchief slipping off his head, surrounded by officials as he finishes the marathon at the London Olympics of 1908. The man was Dorando Pietri, an Italian baker. In many ways, this was the beginning of global media coverage for big sporting events, and Pietri became the first global sporting celebrity.</p>
+                            
+                            <!-- Paragraph 2 (Q31) -->
+                            <p class="mb-4">Early last century, when Pietri began running in his home town of Carpi in northern Italy, the ancient Greek idea of the marathon race was just being rediscovered. The course for the London Games was set by Britain's Queen Alexandra, who decided that for her grandchildren's convenience the race should start beneath the nursery window at their home, Windsor Castle. <span id="text-q31" class="transition-colors duration-500">The finish line in London's White City stadium was 26 miles and 385 yards away which remains the marathon's official distance today.</span></p>
+
+                            <!-- Paragraph 3 (Q32) -->
+                            <p class="mb-4">Back then, the best preparation for running a marathon was believed to be steak for breakfast. <span id="text-q32" class="transition-colors duration-500">Pietri had also taken a chemical called strychnine - today typically used in rat poison - in the mistaken belief that it would improve his performance.</span> By the time he approached White City he understandably felt a little unwell. He later recalled seeing 'a grey mass in front', which proved to be the stadium. He added, 'After that, I remember little.'</p>
+
+                            <!-- Paragraph 4 (Q33) -->
+                            <p class="mb-4">It soon became obvious that Pietri was struggling. <span id="text-q33" class="transition-colors duration-500">He began running the wrong way around the track. When officials pointed <strong>this</strong> out to him</span>, he fell over. He got up, then collapsed again. Arthur Conan Doyle, creator of Sherlock Holmes, was watching from a few metres away, reporting for the Daily Mail. <span id="text-q34" class="transition-colors duration-500">He wrote: 'It is horrible, and yet fascinating, this struggle between a set purpose and an utterly exhausted frame.'</span></p>
+
+                            <!-- Paragraph 5 (Q34 cont.) -->
+                            <p class="mb-4">The crowd including Queen Alexandra began urging the officials to help Pietri. Pietri kept collapsing, but eventually they practically pushed him across the finish line. Conan Doyle was impressed: 'No ancient Roman had known how to accept the laurels of victory better than Pietri.' Seconds after Pietri, the American runner Johnny Hayes, a sales clerk at Bloomingdale's department store in New York, trotted over the line. Quite naturally, Hayes pointed out that Pietri had been helped, which was against the rules. After much debate, Hayes was declared the winner. Pietri fell unconscious, and several newspapers prematurely reported his death.</p>
+
+                            <!-- Paragraph 6 (Q35) -->
+                            <p class="mb-4"><span id="text-q35" class="transition-colors duration-500">There is no celebrity without mass media. If you could choose anyone on earth to write up your drama in 1908, it would be Conan Doyle in the Daily Mail... Newspapers around the world reprinted Conan Doyle's article. He also started a collection to help Pietri set up his own bakery. Throw in the startling action picture by an unknown photographer, and Pietri's story went global.</span></p>
+
+                            <!-- Paragraph 7 (Q36) -->
+                            <p class="mb-4">What moved the world in 1908 was the sight of an ordinary man attempting something extraordinary. Nowadays people dressed in Donald Duck costumes run double marathons for charity, but in 1908 completing a marathon was considered an almost superhuman feat. To my mind, that distinguishes Pietri from the Olympic heroes of today. Most of them have lived since childhood in a higher realm of top-performance sport. They are better prepared than Pietri in every way, but <span id="text-q36" class="transition-colors duration-500">it is much easier to see ourselves in him.</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTIONS COLUMN -->
+                <div class="lg:w-1/2 space-y-4">
+                    
+                    <!-- Question 31 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q31', 'highlight-blue')">
+                            <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">31.</span> The length of the modern marathon race</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q31"></i>
+                        </div>
+                        <div id="panel-q31" class="answer-panel bg-gray-50 border-t border-gray-100">
+                            <div class="p-5 space-y-3">
+                                <div class="space-y-2 mb-4">
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">A</span> was based on measurements used in ancient games.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">B</span> used to be changed quite often at the Olympic Games.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> used to be much longer than it is in the current Games.</div>
+                                    <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> D</span> was originally fixed at the 1908 London Olympic Games.</div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                    <p class="font-bold mb-1">Detailed Explanation:</p>
+                                    <p>The text states the distance was set to 26 miles 385 yards for the London Games (from Windsor to White City) and explicitly says "which <strong>remains the marathon's official distance today</strong>." This means it was fixed then and hasn't changed.</p>
+                                    <p class="mt-2 text-xs text-blue-600"><strong>Why A is wrong:</strong> Text says the ancient idea was "just being rediscovered", not that the measurements were ancient.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 32 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q32', 'highlight-green')">
+                            <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">32.</span> In the third paragraph, the writer suggests that Pietri's preparation</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q32"></i>
+                        </div>
+                        <div id="panel-q32" class="answer-panel bg-gray-50 border-t border-gray-100">
+                            <div class="p-5 space-y-3">
+                                <div class="space-y-2 mb-4">
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">A</span> had ignored expert advice.</div>
+                                    <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> B</span> hadn't really been appropriate.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> had been interrupted by illness.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> had not involved running the course itself.</div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                    <p class="font-bold mb-1">Detailed Explanation:</p>
+                                    <p>The text mentions he ate steak (heavy food) and took strychnine (rat poison) in a "mistaken belief" it would help. This clearly suggests his preparation was <strong>not appropriate</strong> (harmful).</p>
+                                    <p class="mt-2 text-xs text-blue-600"><strong>Why A is wrong:</strong> The text doesn't say he <em>ignored</em> advice; it implies the general belief at the time ("was believed to be") was just wrong.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 33 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q33', 'highlight-yellow')">
+                            <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">33.</span> The word 'this' in line 18 refers to</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q33"></i>
+                        </div>
+                        <div id="panel-q33" class="answer-panel bg-gray-50 border-t border-gray-100">
+                            <div class="p-5 space-y-3">
+                                <div class="space-y-2 mb-4">
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">A</span> Pietri's state of health.</div>
+                                    <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> B</span> an error which Pietri made.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> an attempt to give Pietri first aid.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> the correct direction in which Pietri should run.</div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                    <p class="font-bold mb-1">Detailed Explanation:</p>
+                                    <p>Look at the sentence before "this": "He began <strong>running the wrong way</strong> around the track." The officials pointed "this" (the fact he was running the wrong way) out to him. Running the wrong way is an error.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 34 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q34', 'highlight-purple')">
+                            <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">34.</span> What impressed Conan Doyle about the end of the race?</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q34"></i>
+                        </div>
+                        <div id="panel-q34" class="answer-panel bg-gray-50 border-t border-gray-100">
+                            <div class="p-5 space-y-3">
+                                <div class="space-y-2 mb-4">
+                                    <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> A</span> Pietri's determination to finish it.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">B</span> Pietri's willingness to accept defeat.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> The way Pietri was helped to complete it.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> The respect which Pietri showed for the rules.</div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                    <p class="font-bold mb-1">Detailed Explanation:</p>
+                                    <p>Conan Doyle wrote about "this struggle between a set purpose and an utterly exhausted frame." A "set purpose" amidst exhaustion describes <strong>determination</strong>.</p>
+                                    <p class="mt-2 text-xs text-blue-600"><strong>Why B is wrong:</strong> He didn't accept defeat; he kept trying to run. <strong>Why C is wrong:</strong> The help was "against the rules" and led to his disqualification, not the source of admiration.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 35 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q35', 'highlight-pink')">
+                            <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">35.</span> What does the writer suggest in the sixth paragraph?</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q35"></i>
+                        </div>
+                        <div id="panel-q35" class="answer-panel bg-gray-50 border-t border-gray-100">
+                            <div class="p-5 space-y-3">
+                                <div class="space-y-2 mb-4">
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">A</span> Conan Doyle felt that he had treated Pietri badly.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">B</span> Pietri didn't approve of what was written about him.</div>
+                                    <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> C</span> Pietri benefitted from the fact that Conan Doyle was famous.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> The photograph of Pietri was more important than the newspaper article.</div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                    <p class="font-bold mb-1">Detailed Explanation:</p>
+                                    <p>The text says "If you could choose anyone on earth to write up your drama... it would be Conan Doyle" because his paper was the "bestselling... on earth". Newspapers "reprinted Conan Doyle's article" and "Pietri's story went global." This shows Pietri <strong>benefitted</strong> from Doyle's fame/reach.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Question 36 -->
+                     <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q36', 'highlight-orange')">
+                            <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">36.</span> In the final paragraph, the writer expresses</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q36"></i>
+                        </div>
+                        <div id="panel-q36" class="answer-panel bg-gray-50 border-t border-gray-100">
+                            <div class="p-5 space-y-3">
+                                <div class="space-y-2 mb-4">
+                                    <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> A</span> admiration for Pietri's attempt at the marathon.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">B</span> surprise that Pietri attracted so much media attention.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> doubts about the commitment of some modern athletes.</div>
+                                    <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> disappointment with the way modern marathons are organised.</div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                    <p class="font-bold mb-1">Detailed Explanation:</p>
+                                    <p>The writer says "What moved the world... was the sight of an ordinary man attempting something extraordinary" and that it is "easier to see ourselves in him" (compared to modern pros). This expresses <strong>admiration</strong> for his human struggle/attempt.</p>
+                                    <p class="mt-2 text-xs text-blue-600"><strong>Why C is wrong:</strong> He calls modern athletes "better prepared" and in a "higher realm", not uncommitted.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Tips Section -->
+        <section class="mb-24 bg-indigo-900 text-white rounded-2xl p-8 shadow-2xl">
+            <h2 class="text-2xl font-bold mb-6 text-center">3 Golden Rules to Remember</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <i class="fas fa-search text-4xl text-blue-400 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Beware of "Word Spotting"</h4>
+                    <p class="text-indigo-200 text-sm">Just because you see the same word in the text and the option (e.g., "steak" or "ancient"), it doesn't mean it's the answer. Often, it's a trap!</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-globe text-4xl text-purple-400 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Global vs. Detail</h4>
+                    <p class="text-indigo-200 text-sm">Most questions ask for specific details (Q31-35), but the last question (Q36) often asks about the "main idea" or the writer's "overall opinion".</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-stopwatch text-4xl text-green-400 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Time Management</h4>
+                    <p class="text-indigo-200 text-sm">Don't get stuck on one question. If you are unsure, eliminate two options, guess between the remaining two, and move on.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-8 text-center mt-12">
+        <p>B2 First Strategy Masterclass created for educational purposes.</p>
+    </footer>
+
+    <script>
+        function toggleAnswer(questionId, highlightClass) {
+            // Toggle panel
+            const panel = document.getElementById(`panel-${questionId}`);
+            const isOpen = panel.classList.contains('open');
+            const icon = document.getElementById(`icon-${questionId}`);
+            const textSpan = document.getElementById(`text-${questionId}`);
+            
+            // Close all other panels and reset highlights
+            document.querySelectorAll('.answer-panel').forEach(p => p.classList.remove('open'));
+            document.querySelectorAll('.fa-chevron-down').forEach(i => i.style.transform = 'rotate(0deg)');
+            
+            // Reset all text highlights
+            const allHighlights = ['highlight-blue', 'highlight-green', 'highlight-yellow', 'highlight-purple', 'highlight-pink', 'highlight-orange'];
+            document.querySelectorAll('[id^="text-q"]').forEach(span => {
+                allHighlights.forEach(cls => span.classList.remove(cls));
+            });
+
+            // Open clicked panel if it wasn't already open
+            if (!isOpen) {
+                panel.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+                
+                // Highlight text
+                if (textSpan) {
+                    textSpan.classList.add(highlightClass);
+                    // Scroll text into view on mobile
+                    if (window.innerWidth < 1024) {
+                        textSpan.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
